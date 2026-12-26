@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mırıltı
+GenericName=Music Player
+GenericName[tr]=Müzik çalar
+Comment=A light music window for Spotify
+Comment[tr]=Spotify için hafif müzik penceresi
+Exec=mirilti
+Icon=mirilti
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=mirilti

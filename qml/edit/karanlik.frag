@@ -1,0 +1,15 @@
+#version 440
+#extension GL_GOOGLE_include_directive : enable
+#include "ortak.glsl"
+// Karanlik: fotokopi kapak, karalama, dikenli tel; alt cesit 1: damali "scene" seritleri
+float tel(vec2 p, float y0, float k) {
+    float x = p.x + s * 9.0 + k * 3.0, y = p.y - y0 - 0.020 * sin(x * 2.3 + k) - 0.012 * sin(t * 0.7 + x * 1.1); float a = 0.0062 * sin(x * 62.0); float d = min(abs(y - a), abs(y + a)) - 0.0022; float ar = 0.27, i = floor(x / ar), f = fract(x / ar) * ar - ar * 0.5; vec2 z = don((h1(i + k) - 0.5) * 0.7) * vec2(f, y); d = min(d, max(abs(z.x + z.y * 0.55) * 0.87 - 0.0022 * yu(0.036, 0.0, abs(z.y)), abs(z.y) - 0.034)); d = min(d, max(abs(z.x - z.y * 0.55) * 0.87 - 0.0022 * yu(0.036, 0.0, abs(z.y)), abs(z.y) - 0.034)); d = min(d, kutu(vec2(f, y), vec2(0.012, 0.0085)) - 0.002); return d;
+}
+void main() {
+    BAS; float k = floor(t * 9.0); vec2 j = (vec2(h1(k), h1(k + 4.0)) - 0.5) * 0.005 * (1.0 + 2.0 * v * e), z = p + j; float kir = fbm(z * 3.2 + s * 40.0), ince = gr(z * vec2(420.0, 300.0) + k * 7.0); vec3 c = mix(c0.rgb, c1.rgb, yu(0.25, 0.85, kir) * (1.0 - 0.8 * length(p * vec2(0.6, 1.0))));
+    vec2 km = vec2(mix(-0.06, 0.06, h1(floor(n / 4.0))), 0.0), q = don((h1(floor(n / 4.0) + 2.0) - 0.5) * 0.10) * (z - km); q = q / (1.12 - 0.06 * v) ; float l = 0.0; if (kutu(q, vec2(0.5)) < 0.0) { vec2 u = q + 0.5; l = dot(texture(kapak, u).rgb, vec3(0.3, 0.59, 0.11)) * 0.6 + dot(texture(kapak, u + 0.003).rgb, vec3(0.3, 0.59, 0.11)) * 0.4; } float ky = yu(0.52, 0.18, length(q)); float fk = yu(0.40, 0.60, l + (ince - 0.5) * 0.65 + (gr(z * 90.0) - 0.5) * 0.25); c = mix(c, mix(c1.rgb, c2.rgb, 0.55), fk * ky * 0.62);
+    float ca = 1e3; for (int i = 0; i < 3; i++) { float f = float(i), kk = floor(t * 5.0) + f * 7.0, a = atan(z.y, z.x * 0.62), r = length(z * vec2(0.62, 1.0)); ca = min(ca, abs(r - 0.40 - 0.022 * sin(a * 3.0 + kk) - 0.016 * sin(a * 7.0 + kk * 2.0) - 0.014 * f)); } c = mix(c, c2.rgb, 0.62 * yu(0.0036, 0.0012, ca + (gr(z * 160.0) - 0.5) * 0.003) * (0.55 + 0.45 * v));
+    if (tur < 0.5) { for (int i = 0; i < 2; i++) { float f = float(i), y0 = i == 0 ? -0.425 : 0.425, d = tel(p, y0, f); c = mix(c, vec3(0.0), 0.55 * yu(0.012, 0.0, tel(p - vec2(0.004, 0.009), y0, f))); c = mix(c, mix(c3.rgb, c4.rgb, 0.45 + 0.4 * gr(p * 120.0)), yu(0.0012, -0.0004, d)); } }
+    else { for (int i = 0; i < 2; i++) { float y0 = i == 0 ? -0.455 : 0.455; vec2 b = don(i == 0 ? 0.03 : -0.03) * vec2(p.x, p.y - y0); b.x += t * 0.03 * (i == 0 ? 1.0 : -1.0);     /* önce dönsün: yoksa şerit zamanla aşağı iniyor */ float bw = 0.058; if (abs(b.y) < bw) { vec2 g = floor(b / 0.029); c = mix(vec3(0.03), mix(c2.rgb, c4.rgb, step(0.5, h2(vec2(floor(g.x / 8.0), float(i))))), mod(g.x + g.y, 2.0)); } c = mix(c, c4.rgb, yu(0.0045, 0.003, abs(abs(b.y) - bw))); } }
+    c += (ince - 0.5) * 0.09; float cz = step(0.86, gr(vec2(p.x * 260.0 + k * 9.0, p.y * 1.4 + k))) * gr(vec2(p.x * 40.0, p.y * 3.0 + k)); c += cz * 0.055; c = mix(c, c2.rgb * 0.75, 0.22 * o * e); c *= 0.93 + 0.07 * h1(k * 1.7); c *= 1.0 - 0.85 * dot(p * vec2(0.55, 0.85), p * vec2(0.55, 0.85)); SON(c);
+}

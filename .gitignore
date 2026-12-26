@@ -1,0 +1,6 @@
+build/
+__pycache__/
+# kendi bilgisayarıma özel araçlar
+arac/spotify-sade.sh
+arac/hepsi*.py
+arac/yenile.js
