@@ -138,7 +138,7 @@
         throw son
     }
     const I = {
-        surum: "@SURUM@", kapat() { for (const f of kapa) try { f() } catch (e) {} },
+        surum: "@SURUM@", kapat() { I.surum = ""; for (const f of kapa) try { f() } catch (e) {} },      // sürümü silinir: durmuş yardımcı "hazir" sayılmasın, yeniden kurulsun
         async kitaplik() {
             const c = []
             const gez = l => { for (const i of l) { if (i.type === "folder") gez(i.items || []); else if (i.type === "playlist") c.push({ tur: "playlist", uri: i.uri, ad: i.name, alt: (i.owner && (i.owner.displayName || i.owner.name)) || cv("Liste"), kapak: gorsel(i.images, "small"), benim: !!(i.isOwnedBySelf || i.canAdd) }) } }

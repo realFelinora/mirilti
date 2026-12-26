@@ -16,7 +16,7 @@ async def _ev(js,sure):
 def ev(js,sure=40):return asyncio.run(_ev(js,sure))
 def havuz(cagrilar,gorunur=False,yol=AJAN):
     """cagrilar: {ad: 'I.kitaplik()'}; dönen: {'baglanti':…, 'olaylar':[…], ad: {'d':sonuç} ya da {'h':hata}}"""
-    return json.loads(ev('''(async()=>{const G=%s,olaylar=[],yerel={__mirOlay:x=>olaylar.push(JSON.parse(x))},o={olaylar};
+    return json.loads(ev('''(async()=>{const G=%s,olaylar=[],yerel={__mir:undefined,__mirOlay:x=>olaylar.push(JSON.parse(x))},o={olaylar};
 const w=new Proxy(window,{get:(t,k)=>k in yerel?yerel[k]:k==="Spicetify"&&!G?undefined:typeof t[k]==="function"&&!t[k].prototype?t[k].bind(t):t[k],set:(t,k,v)=>(yerel[k]=v,true),has:(t,k)=>k in yerel||(k==="Spicetify"&&!G?false:k in t)});
 o.baglanti=((window,Spicetify)=>(
 %s
